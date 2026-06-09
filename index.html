@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Faculty Management System for Pagudpud Integrated School" />
+    <title>PIS Faculty Management System</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <main class="landing">
+    <nav class="top-nav">
+      <div class="brand">
+        <img src="assets/images/school-logo.svg" alt="PIS Logo" />
+        <div>
+          <strong>Pagudpud Integrated School</strong>
+          <span>Faculty Management System</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a class="btn ghost" href="login.html">Sign In</a>
+        <a class="btn primary" href="register.html">Register</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">GitHub Pages HTTPS-ready Demo App</p>
+        <h1>Manage teachers, schedules, teaching loads, and vacant teacher tracking in one simple system.</h1>
+        <p>
+          A beginner-friendly faculty management system for Philippine public schools.
+          Built with HTML, CSS, JavaScript, and localStorage so it can run directly on GitHub Pages.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary large" href="login.html">Open System</a>
+          <a class="btn secondary large" href="register.html">Create Teacher Account</a>
+        </div>
+        <div class="demo-box">
+          <strong>Demo Accounts</strong>
+          <p>Admin: <code>admin@pis.edu.ph</code> / <code>admin123</code></p>
+          <p>Teacher: <code>teacher@pis.edu.ph</code> / <code>teacher123</code></p>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="status-card vacant">
+          <span>Vacant Now</span>
+          <strong id="landingVacant">Loading...</strong>
+        </div>
+        <div class="status-card busy">
+          <span>Busy Now</span>
+          <strong id="landingBusy">Loading...</strong>
+        </div>
+        <div class="mini-panel">
+          <h3>Included Features</h3>
+          <ul>
+            <li>Admin and Teacher login</li>
+            <li>Teacher profile management</li>
+            <li>Teaching load and class schedules</li>
+            <li>Real-time vacant teacher tracker</li>
+            <li>CSV export and printable reports</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>Important:</strong> This is a beginner demo app. localStorage is not for real confidential data.</p>
+    </footer>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    seedDemoData();
+    const live = getLiveAvailability();
+    document.getElementById('landingVacant').textContent = live.vacant.length + ' Teachers';
+    document.getElementById('landingBusy').textContent = live.busy.length + ' Teachers';
+  </script>
+</body>
+</html>

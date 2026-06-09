@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Faculty Management System for Pagudpud Integrated School" />
+    <title>PIS Faculty Management System</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="auth-page">
+  <section class="auth-card wide">
+    <div class="auth-header">
+      <img src="assets/images/school-logo.svg" alt="PIS Logo" />
+      <h1>Teacher Registration</h1>
+      <p>Create a teacher account for approval or demo access.</p>
+    </div>
+
+    <form id="registerForm" class="form grid-form">
+      <label>Employee Number
+        <input type="text" id="employeeNumber" required placeholder="PIS-2026-001" />
+      </label>
+      <label>Complete Name
+        <input type="text" id="name" required placeholder="Juan Dela Cruz" />
+      </label>
+      <label>Email Address
+        <input type="email" id="email" required placeholder="teacher@deped.gov.ph" />
+      </label>
+      <label>Password
+        <input type="password" id="password" required minlength="6" placeholder="Minimum 6 characters" />
+      </label>
+      <label>Position
+        <input type="text" id="position" placeholder="Teacher III" />
+      </label>
+      <label>Department
+        <input type="text" id="department" placeholder="Junior High School" />
+      </label>
+      <label>Specialization
+        <input type="text" id="specialization" placeholder="English" />
+      </label>
+      <label>Profile Picture
+        <input type="file" id="profilePicture" accept="image/*" />
+      </label>
+      <button class="btn primary full span-2" type="submit">Register Teacher Account</button>
+    </form>
+
+    <p class="center">Already registered? <a href="login.html">Sign in here</a></p>
+    <p class="center"><a href="index.html">Back to Home</a></p>
+  </section>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

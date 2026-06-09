@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Faculty Management System for Pagudpud Integrated School" />
+    <title>PIS Faculty Management System</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/images/school-logo.svg" alt="PIS Logo" />
+        <div>
+          <strong>PIS FMS</strong>
+          <span>Faculty System</span>
+        </div>
+      </div>
+      <button class="menu-toggle" onclick="toggleSidebar()">☰ Menu</button>
+      <nav id="sideNav">
+        <a href="#" data-page="dashboard" class="active">Dashboard</a>
+        <a href="#" data-page="profile">Teacher Profile</a>
+        <a href="#" data-page="teachers" class="admin-only">Manage Teachers</a>
+        <a href="#" data-page="schedules">Schedules</a>
+        <a href="#" data-page="tracker">Vacant Tracker</a>
+        <a href="#" data-page="reports">Reports</a>
+        <a href="#" data-page="settings" class="admin-only">Admin Settings</a>
+      </nav>
+      <button class="btn danger full" onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Pagudpud Integrated School</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="user-chip">
+          <span id="clock">--:--</span>
+          <strong id="currentUserName">User</strong>
+          <small id="currentUserRole">Role</small>
+        </div>
+      </header>
+
+      <section id="dashboardPage" class="page active">
+        <div class="cards">
+          <div class="stat-card"><span>Total Teachers</span><strong id="totalTeachers">0</strong></div>
+          <div class="stat-card"><span>Vacant Now</span><strong id="vacantNowCount">0</strong></div>
+          <div class="stat-card"><span>Busy Now</span><strong id="busyNowCount">0</strong></div>
+          <div class="stat-card"><span>Pending Accounts</span><strong id="pendingCount">0</strong></div>
+        </div>
+        <div class="content-grid">
+          <section class="panel">
+            <h2>Vacant Now</h2>
+            <div id="vacantNowList" class="list"></div>
+          </section>
+          <section class="panel">
+            <h2>Busy Now</h2>
+            <div id="busyNowList" class="list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="profilePage" class="page">
+        <section class="panel">
+          <h2>My Teacher Profile</h2>
+          <form id="profileForm" class="form grid-form"></form>
+        </section>
+      </section>
+
+      <section id="teachersPage" class="page admin-only">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Manage Teacher Records</h2>
+            <button class="btn primary" onclick="openTeacherEditor()">Add Teacher</button>
+          </div>
+          <div class="filters">
+            <input type="search" id="teacherSearch" placeholder="Search name, position, department, specialization..." />
+            <select id="teacherStatusFilter">
+              <option value="">All Status</option>
+              <option value="Active">Active</option>
+              <option value="Pending">Pending</option>
+              <option value="Deactivated">Deactivated</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th><th>Position</th><th>Department</th><th>Specialization</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="teacherTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="schedulesPage" class="page">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Schedule Management</h2>
+            <button class="btn primary" onclick="openScheduleEditor()">Add Schedule</button>
+          </div>
+          <p class="note">Teachers can manage their own schedules. Admin can view and manage all schedules.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Teacher</th><th>Day</th><th>Start</th><th>End</th><th>Subject</th><th>Room</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="trackerPage" class="page">
+        <section class="panel">
+          <h2>Real-Time Vacant Teacher Tracking</h2>
+          <div class="tracker-controls">
+            <label>Day
+              <select id="trackDay">
+                <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option>
+              </select>
+            </label>
+            <label>Time
+              <input type="time" id="trackTime" value="09:00" />
+            </label>
+            <button class="btn primary" onclick="runAvailabilityCheck()">Check Availability</button>
+          </div>
+          <div class="content-grid">
+            <div class="panel soft">
+              <h3>Vacant Teachers</h3>
+              <div id="trackerVacant" class="list"></div>
+            </div>
+            <div class="panel soft">
+              <h3>Busy Teachers</h3>
+              <div id="trackerBusy" class="list"></div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="reportsPage" class="page">
+        <section class="panel">
+          <h2>Reports</h2>
+          <p>Print teacher records, schedules, and availability reports. Export data to CSV for Excel.</p>
+          <div class="button-row">
+            <button class="btn primary" onclick="window.print()">Print Report</button>
+            <button class="btn secondary" onclick="exportTeachersCSV()">Export Teachers CSV</button>
+            <button class="btn secondary" onclick="exportSchedulesCSV()">Export Schedules CSV</button>
+          </div>
+          <div id="reportPreview"></div>
+        </section>
+      </section>
+
+      <section id="settingsPage" class="page admin-only">
+        <section class="panel">
+          <h2>Admin Settings</h2>
+          <form id="settingsForm" class="form grid-form">
+            <label>School Year
+              <input type="text" id="schoolYear" placeholder="SY 2026-2027" />
+            </label>
+            <label>Academic Quarter
+              <select id="quarter">
+                <option>1st Quarter</option><option>2nd Quarter</option><option>3rd Quarter</option><option>4th Quarter</option>
+              </select>
+            </label>
+            <button class="btn primary span-2" type="submit">Save Settings</button>
+          </form>
+          <button class="btn danger" onclick="resetDemoData()">Reset Demo Data</button>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="teacherModal">
+    <form method="dialog" class="modal-card">
+      <h2 id="teacherModalTitle">Teacher</h2>
+      <div id="teacherModalBody" class="form grid-form"></div>
+      <div class="button-row end">
+        <button class="btn ghost" value="cancel">Cancel</button>
+        <button class="btn primary" id="saveTeacherBtn" value="default">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="scheduleModal">
+    <form method="dialog" class="modal-card">
+      <h2 id="scheduleModalTitle">Schedule</h2>
+      <div id="scheduleModalBody" class="form grid-form"></div>
+      <div class="button-row end">
+        <button class="btn ghost" value="cancel">Cancel</button>
+        <button class="btn primary" id="saveScheduleBtn" value="default">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/teachers.js"></script>
+  <script src="assets/js/schedules.js"></script>
+  <script src="assets/js/reports.js"></script>
+</body>
+</html>
